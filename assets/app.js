@@ -21,7 +21,10 @@
 
   const SKILLS = Array.isArray(window.SKILLS) ? window.SKILLS : [];
   const SKILL_CATS = Array.isArray(window.SKILL_CATS) ? window.SKILL_CATS : [];
+  const CASES = Array.isArray(window.CASES) ? window.CASES : [];
+  const CASE_CATS = Array.isArray(window.CASE_CATS) ? window.CASE_CATS : [];
   const findSkill = (id) => SKILLS.find((s) => s.id === id);
+  const findCase = (id) => CASES.find((s) => s.id === id);
   const stateText = (s) => (s.status === 'live' ? '已上线' : '筹备中');
 
   function copyText(text) {
@@ -55,6 +58,7 @@
             <a class="brand" href="index.html">方法库<span>Skill 目录</span></a>
             <nav class="nav" aria-label="主导航">
               <a href="library.html"${page === 'library' ? ' aria-current="page"' : ''}>Skill 库</a>
+              <a href="cases.html"${page === 'cases' || page === 'casedetail' ? ' aria-current="page"' : ''}>案例</a>
               <a href="index.html#flow">怎么合作</a>
               <a href="about.html"${page === 'about' ? ' aria-current="page"' : ''}>关于</a>
             </nav>
@@ -71,7 +75,7 @@
         <footer class="foot">
           <div class="wrap">
             <span>© 2026 方法库 · Skill 目录</span>
-            <span><a href="library.html">Skill 库</a> · <a href="about.html">关于</a> · <a href="contact.html">预约咨询</a></span>
+            <span><a href="library.html">Skill 库</a> · <a href="cases.html">案例</a> · <a href="about.html">关于</a> · <a href="contact.html">预约咨询</a></span>
             <span>Static · v0.2</span>
           </div>
         </footer>`;
@@ -118,8 +122,170 @@
     $$('[data-count-soon]').forEach((el) => { el.textContent = String(soon.length); });
   }
 
+  /* 案例列表行模板 */
+  const caseRowHTML = (c) => `
+    <a class="crow${c.status === 'soon' ? ' soon' : ''}" href="case.html?id=${encodeURIComponent(c.id)}">
+      <span class="sno">${esc(c.no)}</span>
+      <div class="smain">
+        <h3>${esc(c.title)}<em>${esc(c.cat)}</em></h3>
+        <p>${esc(c.sub)}</p>
+        <div class="cmeta">
+          ${c.client ? `<span>${esc(c.client)}</span>` : ''}
+          ${c.year ? `<span>${esc(c.year)}</span>` : ''}
+          ${c.skill && findSkill(c.skill) ? `<span>关联 Skill：${esc(findSkill(c.skill).title)}</span>` : ''}
+        </div>
+      </div>
+      <span class="sstate">${stateText(c)}</span>
+      <span class="sarrow" aria-hidden="true">→</span>
+    </a>`;
+
   /* ============================================================
-     5) Skill 库：搜索 + 分类 + 状态
+     5) 案例库：按分类筛选
+     ============================================================ */
+  function initCases() {
+    const list = $('#caseList');
+    const countEl = $('#caseCount');
+    const emptyEl = $('#caseEmpty');
+    const catBox = $('#caseCats');
+    if (!list || !catBox) return;
+
+    const params = new URLSearchParams(location.search);
+    const state = { cat: params.get('cat') || 'all' };
+
+    const cats = CASE_CATS.filter((c) => CASES.some((s) => s.cat === c));
+    CASES.forEach((s) => { if (s.cat && !cats.includes(s.cat)) cats.push(s.cat); });
+    if (state.cat !== 'all' && !cats.includes(state.cat)) state.cat = 'all';
+
+    catBox.innerHTML = [`<button class="fbtn" type="button" data-cat="all" aria-pressed="${state.cat === 'all'}">全部</button>`]
+      .concat(cats.map((c) => `<button class="fbtn" type="button" data-cat="${esc(c)}" aria-pressed="${state.cat === c}">${esc(c)}</button>`))
+      .join('');
+
+    function render() {
+      const rows = CASES.filter((c) => state.cat === 'all' || c.cat === state.cat);
+      list.innerHTML = rows.map(caseRowHTML).join('');
+      countEl.textContent = `共 ${rows.length} 条 / 全部 ${CASES.length} 条`;
+      emptyEl.hidden = rows.length > 0;
+      list.hidden = rows.length === 0;
+      $$('[data-cat]', catBox).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)));
+      const usp = new URLSearchParams();
+      if (state.cat !== 'all') usp.set('cat', state.cat);
+      try { history.replaceState(null, '', location.pathname + (usp.toString() ? '?' + usp.toString() : '')); } catch (e) {}
+    }
+    catBox.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      render();
+    });
+    render();
+  }
+
+  /* ============================================================
+     6) 案例详情页：case.html?id=<id>
+     ============================================================ */
+  function initCaseDetail() {
+    const rootEl = $('#caseRoot');
+    if (!rootEl) return;
+    const id = new URLSearchParams(location.search).get('id') || '';
+    const c = id ? findCase(id) : null;
+
+    if (!c) {
+      document.title = '没有这个案例 · 方法库';
+      rootEl.innerHTML = `
+        <div class="unfound">
+          <p class="code">404</p>
+          <h1>没有这个案例</h1>
+          <p>链接可能写错了，或者这条还没上架。回到案例库看看现在有什么。</p>
+          <div class="acts">
+            <a class="cta lg" href="cases.html">去案例库</a>
+            <a class="link" href="index.html">回首页</a>
+          </div>
+        </div>`;
+      return;
+    }
+
+    document.title = `${c.title} · 案例 · 方法库`;
+    const idx = CASES.findIndex((x) => x.id === c.id);
+    const prev = CASES[idx - 1];
+    const next = CASES[idx + 1];
+    const linkSkill = c.skill ? findSkill(c.skill) : null;
+    const others = CASES.filter((x) => x.id !== c.id).slice(0, 3);
+
+    rootEl.innerHTML = `
+      <div class="detail">
+        <article>
+          <p class="crumb"><a href="index.html">首页</a><i>/</i><a href="cases.html">案例库</a><i>/</i>${esc(c.cat)}<i>/</i>${esc(c.title)}</p>
+          <p class="d-kicker">CASE ${esc(c.no)} · ${esc(c.cat)}</p>
+          <h1>${esc(c.title)}</h1>
+          <p class="d-sub">${esc(c.sub)}</p>
+          <div class="cmeta" style="margin-top:14px">
+            ${c.client ? `<span>${esc(c.client)}</span>` : ''}
+            ${c.year ? `<span>${esc(c.year)}</span>` : ''}
+          </div>
+
+          <section class="d-sec">
+            <h2><b>01</b> 背景问题</h2>
+            <p>${esc(c.problem)}</p>
+          </section>
+          <section class="d-sec">
+            <h2><b>02</b> 做法</h2>
+            <ul>${(c.work || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          </section>
+          <section class="d-sec">
+            <h2><b>03</b> 结果</h2>
+            <p>${esc(c.result)}</p>
+            <div class="cmetrics">
+              ${(c.metrics || []).map((m) => `<div><span>${esc(m.k)}</span><b>${esc(m.v)}</b></div>`).join('')}
+            </div>
+          </section>
+          <section class="d-sec">
+            <h2><b>04</b> 可验证证据</h2>
+            <p class="d-evidence">${esc(c.evidence)}</p>
+          </section>
+          ${linkSkill ? `
+          <section class="d-sec">
+            <h2><b>05</b> 对应 Skill</h2>
+            <div class="d-chips"><a class="d-skill-link" href="skill.html?id=${encodeURIComponent(linkSkill.id)}">${esc(linkSkill.title)}（${esc(linkSkill.id)}）→</a></div>
+          </section>` : ''}
+
+          <nav class="pagenav" aria-label="上下一条案例">
+            ${prev ? `<a href="case.html?id=${encodeURIComponent(prev.id)}">← 上一条<b>${esc(prev.title)}</b></a>` : '<span></span>'}
+            ${next ? `<a href="case.html?id=${encodeURIComponent(next.id)}" style="text-align:right">下一条 →<b>${esc(next.title)}</b></a>` : '<span></span>'}
+          </nav>
+        </article>
+        <aside class="aside" aria-label="联系与相关案例">
+          <div class="aside-card">
+            <h3>有类似场景？</h3>
+            <p>把产品、卡住的争议和期望交付物说清楚，工作日内 24 小时回复。</p>
+            <a class="cta" href="contact.html">带着场景预约 →</a>
+          </div>
+          <div class="aside-meta">
+            <div><span>状态</span><b>已上线</b></div>
+            <div><span>分类</span><b>${esc(c.cat)}</b></div>
+            <div><span>编号</span><b>CASE ${esc(c.no)}</b></div>
+          </div>
+          ${others.length ? `
+          <div class="related">
+            <h4>其他案例</h4>
+            ${others.map((o) => `<a href="case.html?id=${encodeURIComponent(o.id)}">${esc(o.title)}<small>${esc(o.cat)} · ${esc(o.year)}</small></a>`).join('')}
+          </div>` : ''}
+        </aside>
+      </div>`;
+  }
+
+  /* ============================================================
+     7) 首页：案例预览
+     ============================================================ */
+  function initCasePreview() {
+    const box = $('[data-home-cases]');
+    if (!box) return;
+    const live = CASES.filter((c) => c.status === 'live');
+    box.innerHTML = live.length ? live.map(caseRowHTML).join('') : '';
+    $$('[data-case-count]').forEach((el) => { el.textContent = String(CASES.length); });
+  }
+
+  /* ============================================================
+     8) Skill 库：搜索 + 分类 + 状态
      ============================================================ */
   function initLibrary() {
     const list = $('#libList');
@@ -329,7 +495,7 @@
   }
 
   /* ============================================================
-     7) 预约咨询页：本地保存 + 生成邮件
+     9) 预约咨询页：本地保存 + 生成邮件
      ============================================================ */
   function initContact() {
     const form = $('#contactForm');
@@ -423,7 +589,7 @@
   }
 
   /* ============================================================
-     8) 404 页
+     10) 404 页
      ============================================================ */
   function initNotFound() { /* 纯静态，无需逻辑 */ }
 
@@ -432,9 +598,11 @@
      ============================================================ */
   mountChrome();
   const page = document.body.dataset.page || '';
-  if (page === 'home') initHome();
+  if (page === 'home') { initHome(); initCasePreview(); }
   else if (page === 'library') initLibrary();
   else if (page === 'detail') initDetail();
+  else if (page === 'cases') initCases();
+  else if (page === 'casedetail') initCaseDetail();
   else if (page === 'contact') initContact();
   else if (page === '404') initNotFound();
 })();

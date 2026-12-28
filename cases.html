@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例库 · 方法库 — 真实做过、有结果可查</title>
+<meta name="description" content="方法库案例：企业信息口径分层、筛选语义定案、人机分工获客、AUI Kit 组件库上线。每个案例都有背景、做法、结果与可验证证据。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='bold' text-anchor='middle' fill='%23fffdf8'%3ES%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('skill-site-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top" data-page="cases">
+<a class="skip" href="#main">跳到主要内容</a>
+<div data-header></div>
+
+<main id="main">
+  <section class="pagehead wrap" aria-labelledby="casesTitle">
+    <p class="eyebrow">CASE LIBRARY</p>
+    <h1 id="casesTitle">真实做过，<br>不是<em>纸上谈兵</em>。</h1>
+    <p class="lead">Skill 是方法，案例是证据。这里只放能自证的：有背景、有做法、有结果、有可验证的指标。没有交付记录的不写。</p>
+  </section>
+
+  <section class="wrap" aria-label="案例筛选">
+    <div class="toolbar">
+      <div class="filter-row">
+        <span class="fgroup-label">按分类</span>
+        <div class="fgroup" id="caseCats" role="group" aria-label="按分类筛选"></div>
+      </div>
+      <div class="result-meta">
+        <span id="caseCount">共 0 条</span>
+        <span>点击任意一条看背景、做法、结果与证据</span>
+      </div>
+    </div>
+    <div class="cases" id="caseList" aria-live="polite"></div>
+    <div class="empty" id="caseEmpty" hidden>
+      <b>这个分类还没有案例</b>
+      <p>换一个分类，或者直接告诉我你关心的问题。</p>
+      <div class="acts"><a class="cta" href="contact.html">告诉我我的场景 →</a></div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
