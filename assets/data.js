@@ -132,7 +132,7 @@ window.SKILL_CATS = ['数据口径', '交互语义', '协作方式', '交互流�
    字段：
      id, no, status('live'), cat, title, sub, summary
      problem（背景问题）, work[]（做法）, result（结果）
-     metrics[]（可验证指标，{k, v}）, evidence（证据说明）
+     metrics[]（可验证指标，{k, v}）
      skill（对应 Skill id，可链接）, year, client（客户/场景，可匿名）
    ============================================================ */
 window.CASES = [
@@ -158,7 +158,6 @@ window.CASES = [
       { k: '评审卡点', v: '新字段未声明口径即打回' },
       { k: '交付形态', v: '规范文档 + AI 可读 data contract' }
     ],
-    evidence: '来自用友畅企查（用友旗下企业信息产品）实际负责 B 端数据产品设计与验收的经历；四类字段分层与“空值≠0、未披露≠无风险”为该项目实际判定规则。',
     skill: 'data-caliber',
     year: '2022–2024',
     client: '用友畅企查（用友旗下企业信息产品）'
@@ -185,7 +184,6 @@ window.CASES = [
       { k: 'min-max', v: '拦截或自动对调（含 UI 提示）' },
       { k: '验收方式', v: '条件组合 → 期望条数逐条对' }
     ],
-    evidence: '规则矩阵与测试用例为可交付物；筛选语义边界为实际设计判断，可直接复用于招聘 / 房产 / 汽车等垂直平台的高级筛选场景。',
     skill: 'filter-semantics',
     year: '2024',
     client: 'B 端数据产品（高级筛选模块）'
@@ -212,7 +210,6 @@ window.CASES = [
       { k: '交付形态', v: 'SOP 模板 / 课程 / 半天工作坊' },
       { k: '适用对象', v: '企业培训、AI 转型咨询、内容团队' }
     ],
-    evidence: '20+ 次商单与 8000+ 元收入为个人内容账号真实接单记录；人机分工清单为可交付模板，工作坊为半天制现场交付。',
     skill: 'human-ai-division',
     year: '2024–2026',
     client: '内容团队 / 创业公司 / 企业培训'
@@ -239,7 +236,6 @@ window.CASES = [
       { k: '依赖', v: '0（无框架、无构建）' },
       { k: '验证', v: '无头浏览器逐页回归 + 线上复测' }
     ],
-    evidence: '即本站点：https://tlyssd.github.io/skills/ ；线上实测搜索命中、详情渲染、表单保存、移动端无横向溢出，控制台 0 报错。',
     skill: '',
     year: '2026',
     client: '个人站点（本站）'
@@ -269,7 +265,6 @@ window.CASES = [
       { k: '运行时报错', v: '0' },
       { k: '上线状态', v: 'GitHub Pages 可访问' }
     ],
-    evidence: '线上地址 https://tlyssd.github.io/ai-ui-kit/ 可访问；无头浏览器回归确认 18 个元素全部注册且有内容、控制台 0 报错、390px 无横向溢出；diff 接受、范围授权、流式消息等交互事件实测全部正确触发。',
     skill: 'b-end-prototype-sop',
     year: '2026',
     client: '个人项目（AI 对话组件库）'

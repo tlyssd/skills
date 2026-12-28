@@ -206,7 +206,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .cmetrics div { border: 1px solid var(--hair); background: var(--surface-2); padding: 12px 14px; }
 .cmetrics span { display: block; font: 11px/1 var(--mono); letter-spacing: .08em; color: var(--faint); }
 .cmetrics b { display: block; font: 600 1rem/1.5 var(--serif); margin-top: 5px; }
-.d-evidence { border-left: 2px solid var(--accent); padding: 3px 0 3px 15px; }
 .d-skill-link { display: inline-block; font-size: 14px; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
 .d-skill-link:hover { border-color: var(--accent); }
 

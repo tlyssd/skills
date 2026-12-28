@@ -238,13 +238,9 @@
               ${(c.metrics || []).map((m) => `<div><span>${esc(m.k)}</span><b>${esc(m.v)}</b></div>`).join('')}
             </div>
           </section>
-          <section class="d-sec">
-            <h2><b>04</b> 可验证证据</h2>
-            <p class="d-evidence">${esc(c.evidence)}</p>
-          </section>
           ${linkSkill ? `
           <section class="d-sec">
-            <h2><b>05</b> 对应 Skill</h2>
+            <h2><b>04</b> 对应 Skill</h2>
             <div class="d-chips"><a class="d-skill-link" href="skill.html?id=${encodeURIComponent(linkSkill.id)}">${esc(linkSkill.title)}（${esc(linkSkill.id)}）→</a></div>
           </section>` : ''}
 
