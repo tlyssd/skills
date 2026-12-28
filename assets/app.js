@@ -152,7 +152,12 @@
       if (state.status !== 'all' && s.status !== state.status) return false;
       const q = state.q.trim().toLowerCase();
       if (!q) return true;
-      const hay = [s.title, s.sub, s.summary, s.cat, s.status === 'live' ? '已上线' : '筹备中', (s.tags || []).join(' ')].join(' ').toLowerCase();
+      const hay = [
+        s.title, s.sub, s.summary, s.cat, stateText(s),
+        (s.tags || []).join(' '),
+        s.value, (s.buyers || []).join(' '), (s.deliverables || []).join(' '),
+        s.ai, (s.boundary || []).join(' '), s.price
+      ].join(' ').toLowerCase();
       return q.split(/\s+/).every((w) => hay.includes(w));
     }
 
