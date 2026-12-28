@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预约咨询 · 方法库</title>
+<meta name="description" content="说说你的产品、卡住的争议和希望拿到的交付物，工作日 24 小时内回复。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='bold' text-anchor='middle' fill='%23fffdf8'%3ES%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('skill-site-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="contact">
+<a class="skip" href="#main">跳到主要内容</a>
+<div data-header></div>
+
+<main id="main">
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">03 / CONTACT</p>
+      <h1>说说你要解决的问题</h1>
+      <p class="contact-note">写清楚三件事会快很多：你的产品是什么、现在卡在哪类争议、希望拿到哪种交付物。工作日内 24 小时回复。</p>
+      <div class="mail">
+        <span class="mail-k">EMAIL</span>
+        <a id="mailLink" href="mailto:hello@example.com">hello@example.com</a>
+        <button class="copy" id="copyMail" type="button">复制</button>
+      </div>
+      <p class="local-note">当前尚未接入后端：提交后，记录保存在你这台设备的浏览器里，同时生成一封可直接发出的邮件；不会自动发送给站长，需要点「用邮件发送」或复制文本手动发出。</p>
+    </div>
+
+    <form class="form" id="contactForm" novalidate>
+      <div class="form-top"><span>需求简述</span><span>3 分钟</span></div>
+      <div class="formrow">
+        <div class="field">
+          <label for="fName">称呼</label>
+          <input id="fName" name="name" type="text" autocomplete="name" placeholder="怎么称呼你" required>
+        </div>
+        <div class="field">
+          <label for="fContact">邮箱或微信</label>
+          <input id="fContact" name="contact" type="text" placeholder="方便回复的联系方式" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fProduct">你的产品 / 场景</label>
+        <input id="fProduct" name="product" type="text" placeholder="比如：财税 SaaS 的客户筛选页">
+      </div>
+      <div class="field">
+        <label for="fSkill">想聊的 Skill</label>
+        <select id="fSkill" name="skill"><option value="">不确定 / 其他</option></select>
+      </div>
+      <div class="field">
+        <label for="fProblem">想解决什么</label>
+        <textarea id="fProblem" name="problem" placeholder="现在卡在哪：哪类口径争议 / 哪个筛选 case / 想要规范还是模块…" required></textarea>
+      </div>
+      <button class="cta send" type="submit">整理我的需求 →</button>
+      <p class="status" id="formStatus" aria-live="polite">留资记录保存在本机浏览器；提交后会生成一封可发送的邮件。</p>
+      <div class="saved" id="savedBox" hidden></div>
+    </form>
+  </div>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

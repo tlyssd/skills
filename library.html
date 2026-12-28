@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill 库 · 方法库</title>
+<meta name="description" content="浏览全部方法论 Skill：按分类、状态筛选，或直接搜索关键词（如未披露、筛选、工作坊）。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='bold' text-anchor='middle' fill='%23fffdf8'%3ES%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('skill-site-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="library">
+<a class="skip" href="#main">跳到主要内容</a>
+<div data-header></div>
+
+<main id="main">
+  <div class="wrap pagehead">
+    <p class="eyebrow">01 / SKILL LIBRARY</p>
+    <h1>Skill 库</h1>
+    <p class="lead">按分类或状态筛，也可以直接搜关键词。点开每一条，看它为什么值钱、交付什么、边界在哪、参考报价多少。</p>
+  </div>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="searchbox">
+        <label class="sr-only" for="libSearch" style="position:absolute;left:-9999px">搜索 Skill</label>
+        <input id="libSearch" type="search" placeholder="搜标题、场景、关键词，如「未披露」「筛选」「工作坊」" autocomplete="off" spellcheck="false">
+        <svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </div>
+      <div class="filter-row">
+        <span class="fgroup-label">分类</span>
+        <div class="fgroup" id="libCats" role="group" aria-label="按分类筛选"></div>
+      </div>
+      <div class="filter-row">
+        <span class="fgroup-label">状态</span>
+        <div class="fgroup" id="libStatus" role="group" aria-label="按状态筛选">
+          <button class="fbtn" type="button" data-status="all" aria-pressed="true">全部</button>
+          <button class="fbtn" type="button" data-status="live" aria-pressed="false">已上线</button>
+          <button class="fbtn" type="button" data-status="soon" aria-pressed="false">筹备中</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-meta">
+      <span id="libCount" aria-live="polite">加载中…</span>
+      <span>点击条目查看详情</span>
+    </div>
+
+    <div class="skills" id="libList"></div>
+
+    <div class="empty" id="libEmpty" hidden>
+      <b>没有匹配的 Skill</b>
+      换个关键词，或放宽分类 / 状态筛选。
+      <div><button class="cta" type="button" data-reset>重置筛选</button></div>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="libCta">
+    <div class="wrap cta-band">
+      <div>
+        <span class="sec-no">02 / CONTACT</span>
+        <h2 id="libCta">没找到你要的场景？</h2>
+        <p>直接说你的产品和卡点，我判断该用哪条 Skill，或者值不值得单独做一条。</p>
+      </div>
+      <a class="cta lg" href="contact.html">预约咨询 →</a>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
