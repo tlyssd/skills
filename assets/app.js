@@ -60,6 +60,7 @@
               <a href="library.html"${page === 'library' ? ' aria-current="page"' : ''}>Skill 库</a>
               <a href="cases.html"${page === 'cases' || page === 'casedetail' ? ' aria-current="page"' : ''}>案例</a>
               <a href="index.html#flow">怎么合作</a>
+              <a href="help.html"${page === 'help' ? ' aria-current="page"' : ''}>使用帮助</a>
               <a href="about.html"${page === 'about' ? ' aria-current="page"' : ''}>关于</a>
             </nav>
             <div class="top-act">
@@ -75,7 +76,7 @@
         <footer class="foot">
           <div class="wrap">
             <span>© 2026 方法库 · Skill 目录</span>
-            <span><a href="library.html">Skill 库</a> · <a href="cases.html">案例</a> · <a href="about.html">关于</a> · <a href="contact.html">预约咨询</a></span>
+            <span><a href="library.html">Skill 库</a> · <a href="cases.html">案例</a> · <a href="help.html">使用帮助</a> · <a href="about.html">关于</a> · <a href="contact.html">预约咨询</a></span>
             <span>Static · v0.2</span>
           </div>
         </footer>`;
@@ -472,6 +473,15 @@
             <h2><b>06</b> 参考报价</h2>
             <p class="d-price">${esc(s.price)}</p>
           </section>
+          ${s.skillMd ? `
+          <section class="d-sec d-skillmd">
+            <h2><b>07</b> 直接取用这份 Skill</h2>
+            <p class="skillmd-note">这是一份 AI 能执行、团队能验收的 SKILL.md：含触发条件、方法、验收清单、边界与参考报价。下载或复制后按需改成你的场景。</p>
+            <div class="skillmd-acts">
+              <a class="cta" href="${esc(s.skillMd)}" download="${esc(s.id)}.md">下载 SKILL.md</a>
+              <button class="btn-ghost" type="button" data-copy-skillmd>复制内容</button>
+            </div>
+          </section>` : ''}
           ${pagenav}
         </article>
         <aside class="aside" aria-label="联系与相关信息">
@@ -488,6 +498,22 @@
           ${asideRelated}
         </aside>
       </div>`;
+
+    // SKILL.md 复制：抓取文件文本写入剪贴板
+    rootEl.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-copy-skillmd]');
+      if (!btn || !s.skillMd) return;
+      const orig = btn.textContent;
+      try {
+        const res = await fetch(s.skillMd, { cache: 'no-cache' });
+        const md = await res.text();
+        const ok = await copyText(md);
+        btn.textContent = ok ? '已复制' : '复制失败';
+      } catch (err) {
+        btn.textContent = '复制失败';
+      }
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    });
   }
 
   /* ============================================================

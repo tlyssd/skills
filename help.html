@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用帮助 · 方法库</title>
+<meta name="description" content="怎么用这个 Skill 站：浏览与筛选、下载 SKILL.md、接入自己的 AI、预约咨询与常见问题。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c2410c'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='bold' text-anchor='middle' fill='%23fffdf8'%3ES%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('skill-site-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="help">
+<a class="skip" href="#main">跳到主要内容</a>
+<div data-header></div>
+
+<main id="main">
+  <div class="wrap pagehead">
+    <p class="eyebrow">HELP / 使用帮助</p>
+    <h1>这个站怎么用</h1>
+    <p class="lead">从找到一条 Skill，到把 SKILL.md 取下来用进自己的项目或 AI，通常只需三步。这里把路径和常见问题写清楚。</p>
+  </div>
+
+  <div class="wrap about-grid">
+    <div>
+      <h2>一、怎么找需要的 Skill</h2>
+      <p>进 <a class="link" href="library.html">Skill 库</a>，用关键词搜索，再按「分类」和「状态」筛选。搜索覆盖标题、摘要、标签、交付物、买家、边界等全部字段；筛选条件会同步到地址栏，可以直接把链接发给同事。</p>
+      <p class="muted">点任意一条进入独立详情页，地址形如 <code>skill.html?id=data-caliber</code>，可收藏或分享。筹备中的条目也会显示，但内容仍在写，不会拿半成品充数。</p>
+
+      <h2>二、怎么取用 SKILL.md</h2>
+      <p>已上线的 Skill 详情页最后有一段「直接取用这份 Skill」，提供两个按钮：</p>
+      <ul class="help-list">
+        <li><b>下载 SKILL.md</b>：得到一份完整的 Markdown 文件，含触发条件、方法、验收清单、边界与参考报价。</li>
+        <li><b>复制内容</b>：把整份文本复制到剪贴板，方便直接粘贴给 AI 或贴进团队文档。</li>
+      </ul>
+      <p class="muted">三份 SKILL.md 也可以直接访问：<a class="link" href="skills/data-caliber.md">数据口径治理</a> · <a class="link" href="skills/filter-semantics.md">筛选器语义设计</a> · <a class="link" href="skills/human-ai-division.md">人机分工 SOP</a>。</p>
+
+      <h2>三、怎么用在自己的 AI 里</h2>
+      <p>把 SKILL.md 放进你的 AI 工具（如 WorkBuddy、Cursor、Claude 等）的技能目录，或直接作为提示词附在对话里。文件里的「触发条件」告诉 AI 什么时候用，「方法」告诉它怎么做，「验收清单」用来逐条打勾检查产出是否合格。</p>
+      <p class="muted">建议先按自己的业务改掉示例字段和阈值，再作为团队规范使用；不要原样照搬客户名和报价。</p>
+
+      <h2>四、怎么预约咨询</h2>
+      <p>进 <a class="link" href="contact.html">预约咨询</a>，或在任意 Skill 详情页点「带着场景预约」，表单会自动预选对应 Skill。填完提交会生成一封邮件内容与可复制文本，通过邮件发出即完成提交。</p>
+
+      <h2>五、怎么看案例</h2>
+      <p><a class="link" href="cases.html">案例库</a>按分类列出真实做过的项目，每条有背景问题、做法、结果与可量化指标，并链接到对应的 Skill。案例详情页也有独立 URL，可分享。</p>
+    </div>
+
+    <aside class="facts" aria-label="常见问题">
+      <h3>常见问题</h3>
+      <dl>
+        <div>
+          <dt>SKILL.md 是免费的吗？</dt>
+          <dd>已上线三条的 SKILL.md 可直接下载和复制，用来自己试。定制成你团队的规范、评审卡点与验收流程，属于咨询服务，另行报价。</dd>
+        </div>
+        <div>
+          <dt>筹备中的条目什么时候有？</dt>
+          <dd>按咨询热度排优先级。正好卡在这个问题上，可以在详情页点「先聊我的场景」，问的人多就提前写。</dd>
+        </div>
+        <div>
+          <dt>提交咨询后为什么还要发邮件？</dt>
+          <dd>当前站点是纯静态、无后端，表单内容会保存在本机浏览器并生成邮件；点「用邮件发送」才会真正送达。如需直接入库，可后续接入后端。</dd>
+        </div>
+        <div>
+          <dt>深色模式怎么切换？</dt>
+          <dd>点右上角「深色 / 浅色」按钮，偏好会记住，跨页面保持一致。</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+
+  <section class="sec" aria-labelledby="helpCta">
+    <div class="wrap cta-band">
+      <div>
+        <span class="sec-no">START</span>
+        <h2 id="helpCta">先从一条 Skill 开始</h2>
+        <p>挑一条和你的问题最接近的，下载 SKILL.md 对照看；对不上再聊。</p>
+      </div>
+      <a class="cta lg" href="library.html">进入 Skill 库 →</a>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

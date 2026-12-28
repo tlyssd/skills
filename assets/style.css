@@ -208,6 +208,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .cmetrics b { display: block; font: 600 1rem/1.5 var(--serif); margin-top: 5px; }
 .d-skill-link { display: inline-block; font-size: 14px; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
 .d-skill-link:hover { border-color: var(--accent); }
+.skillmd-note { font-size: 15px; line-height: 1.9; color: var(--muted); max-width: 42em; margin: 0; }
+.skillmd-acts { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.skillmd-acts .btn-ghost { display: inline-flex; align-items: center; }
+.help-list { list-style: none; padding: 0; margin: 12px 0; }
+.help-list li { position: relative; padding: 6px 0 6px 20px; font-size: 15px; line-height: 1.85; }
+.help-list li::before { content: "–"; position: absolute; left: 0; top: 6px; color: var(--accent); }
+code { font: .88em/1.4 var(--mono); background: var(--surface-2); border: 1px solid var(--hair); padding: 1px 5px; }
 
 /* ---------- 合作三步 ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; margin-top: 46px; }

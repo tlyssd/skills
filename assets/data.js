@@ -29,7 +29,8 @@ window.SKILLS = [
       '不接触生产数据，只审规范、需求与字段定义',
       '组织层面“谁拍板”的变革不在交付范围'
     ],
-    price: '规范代写 2–5k / 份起；数据口径体检按范围评估。'
+    price: '规范代写 2–5k / 份起；数据口径体检按范围评估。',
+    skillMd: 'skills/data-caliber.md'
   },
   {
     id: 'filter-semantics',
@@ -54,7 +55,8 @@ window.SKILLS = [
       '不替你做数据层查询优化',
       '结果条数按规则逐条对，不接受“大概齐”'
     ],
-    price: '按模块报价；评测集 / 规则矩阵按份评估。'
+    price: '按模块报价；评测集 / 规则矩阵按份评估。',
+    skillMd: 'skills/filter-semantics.md'
   },
   {
     id: 'human-ai-division',
@@ -79,7 +81,8 @@ window.SKILLS = [
       '不承诺“用了 AI 一定提效”，只对流程与分工可执行负责',
       '工作坊需提前给到真实业务场景，泛泛的“AI 通识课”不接'
     ],
-    price: 'SOP 模板 / 课程按份评估；半天企业工作坊按场报价。'
+    price: 'SOP 模板 / 课程按份评估；半天企业工作坊按场报价。',
+    skillMd: 'skills/human-ai-division.md'
   },
   {
     id: 'null-not-zero',
